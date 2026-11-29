@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-28T16:44:42.311Z",
+  "updated": "2026-11-29T01:59:12.519Z",
   "projects": [
     {
       "id": "night-shift",
@@ -1045,6 +1045,43 @@
   "sessions": [
     {
       "date": "2026-11-28",
+      "title": "Prepared a ready-to-run test kit and a tightened safety check for keeping AI sessions from messaging unrelated work sessions",
+      "shipped": [
+        "Tightened the check that decides which AI helpers a lead AI may message. It now confirms that each recipient was started by that lead in that same session, not just that it exists.",
+        "Wrote about 140 automatic test cases, a step-by-step runbook, and the exact proposed changes, all using made-up data.",
+        "Why it matters to Dragon Auto: aims to keep company information from moving between unrelated AI sessions and the protected AI systems, ahead of any company access. Ordinary AI sessions are not covered."
+      ],
+      "fixed": [
+        "Found and fixed four defects in the draft during review, one of them a way around the check, before anything ran."
+      ],
+      "inProgress": [],
+      "notes": [
+        "At this step no system was changed and the tests had not run. They ran later the same day (see the next entry).",
+        "Potential: verified session isolation after the test run and approval."
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Personal AI systems now refuse messages from unrelated sessions: verified in the research setup, installed in the main system with its live check pending",
+      "shipped": [
+        "Confirmed, with made-up test data only, that separate AI sessions on one computer could pass messages to each other without permission.",
+        "Validated a fix in throwaway test sessions: 26 scripted runs and 133 automated checks passed, and legitimate internal hand-offs still work.",
+        "Research setup: fix applied and verified there.",
+        "Main personal AI system: Tasha reviewed and installed the matching fix after all 8 existing test suites passed.",
+        "Checked that no administrator or company-wide settings override the fix (none set today).",
+        "Why it matters to Dragon Auto: data protection. Unrelated sessions, including company work, cannot message into or receive messages from the protected AI systems."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "Live confirmation in the main system waits for its next real assignment. No test assignment will be created just to check it."
+      ],
+      "notes": [
+        "Ordinary AI sessions on the computer are unchanged and can still message each other; the fix covers only the two protected systems.",
+        "Potential: the same boundary pattern could protect any future multi-assistant workflow that handles business information, including ordinary sessions. Not yet planned."
+      ]
+    },
+    {
+      "date": "2026-11-28",
       "title": "Checked 3 AI memory add-ons used in everyday Claude sessions for data-protection risk and delivered findings with clean-up options",
       "shipped": [
         "Reviewed 3 AI memory add-ons from their code, without opening any stored data. These add-ons run in everyday Claude sessions, Dragon Auto work included, so knowing what they keep comes before any planned company use.",
@@ -1780,11 +1817,11 @@
       },
       {
         "weekOf": "2026-11-23",
-        "sessions": 14,
-        "shipped": 48,
-        "fixed": 2,
-        "inProgress": 21,
-        "outcomes": 71
+        "sessions": 16,
+        "shipped": 57,
+        "fixed": 3,
+        "inProgress": 22,
+        "outcomes": 82
       }
     ]
   },
