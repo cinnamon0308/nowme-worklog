@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-29T01:59:12.519Z",
+  "updated": "2026-11-29T04:49:12.549Z",
   "projects": [
     {
       "id": "night-shift",
@@ -957,7 +957,8 @@
           "2026-11-26: built the supervised AI team with an independent reviewer and protective limits; its first read-only audit and first small change on a non-company project passed acceptance.",
           "2026-11-27: added a fix-and-retry routine that stops and reports instead of delivering failing work, and closed a gap in the limits on what the AI may change.",
           "2026-11-28: completed a real end-to-end change with independent verification and passed an independent audit of the safety foundation with no failed criteria; the phase closed.",
-          "2026-11-28: began a capability study of 1,751 inventoried AI components, ranked by value to daily Dragon Auto work."
+          "2026-11-28: began a capability study of 1,751 inventoried AI components, ranked by value to daily Dragon Auto work.",
+          "2026-11-28: finished and closed the capability research after an independent review: 43 capability studies, 339 tools screened, and a final recommendation list split into what read-only investigation needs and what changes to company systems need."
         ],
         "needsImprovement": [
           "Next milestone: finish the privacy review and capability study, then a plan for controlled, read-only access to Dragon Auto information, for Tasha's approval.",
@@ -1043,6 +1044,118 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-11-28",
+      "title": "Studied 15 AI tools and methods for checking AI work and for investigating pipelines and automation failures, and turned them into a testable plan for independent quality checks",
+      "shipped": [
+        "Studied 15 AI tools and methods in two groups: independent checking of AI work (11) and investigation methods for pipelines, lead follow-up, data quality, and automation failures (4).",
+        "Wrote one sourced study note per item and two summary notes, and designed one low-cost test with made-up data.",
+        "Researched candidate ways for an independent AI checker to catch errors more reliably: repeated blind checks, a clear \"cannot verify\" answer, and full coverage records. They stay untested ideas until the checker is measured.",
+        "Researched investigation methods for pipeline health, neglected leads, data quality, and root causes of automation failures.",
+        "Why it matters to Dragon Auto: supports verifying that proposed changes are correct and safe before any AI help touches company systems, and lays groundwork for pipeline, lead follow-up, and automation-failure analysis once company access is authorized."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "The plan for measuring the checker's accuracy on made-up work is written and not run. Running it waits for Tasha's go."
+      ],
+      "notes": [
+        "Actual: 15 study notes, a testable plan for measuring the checker's accuracy on made-up work, and a first map from business questions to methods. Nothing was installed or changed in any system.",
+        "Potential: fewer bad changes reaching live automations, and faster root-cause work on failed automations by comparing failed and healthy runs, after testing and after company data access is authorized in a later phase."
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Completed the deep-dive stage of the AI capability research, adding established methods for finding conversion bottlenecks, neglected leads, automation failures, and overlooked opportunities",
+      "shipped": [
+        "Studied 17 more AI tools and methods (memory and knowledge, team coordination, monitoring, and specialist tools), completing the planned deep-dive stage with 39 study notes in the library.",
+        "Researched established business-analysis methods from public sources and wrote 4 method notes with made-up worked examples: finding conversion bottlenecks, defining and detecting neglected leads from data, comparing team performance fairly, catching automations that report success but do nothing, and surfacing overlooked opportunities.",
+        "Researched a way to monitor the AI system's own effort, cost, and activity locally without capturing conversation content.",
+        "Why it matters to Dragon Auto: these methods match the questions the shop cares about: why leads are not converting, which leads are neglected, whether automations work, and where opportunities are being missed."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "Designed a test, not yet run, to measure how accurately the independent AI checker catches planted mistakes."
+      ],
+      "notes": [
+        "Actual: 21 study notes in this part of the session, a test design, a list of follow-up checks, and a separate list of setup concerns. Nothing was installed, changed, or run against company data.",
+        "Potential: faster, evidence-based answers on pipeline health, lead follow-up, and automation failures, and earlier detection of broken automations and data problems. All business analysis uses wait for a later, authorized phase and for testing on made-up data first."
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Recorded 8 owner decisions on the AI capability research, prepared the final technical checks, and planned the prioritized recommendations",
+      "shipped": [
+        "Recorded 8 owner decisions across the research notes, including clear limits on public competitor research and on how staff performance analysis may be used.",
+        "Prepared a short test plan for 3 technical checks on made-up data, plus a privacy setting that turns off optional data sharing in the research environment.",
+        "Estimated usage so far and for the remaining stages, separating recorded figures from estimates, and wrote the plan for the final recommendations.",
+        "Researched a verified list of which background connections an AI coding tool makes, which are optional, and how to turn the optional ones off.",
+        "Why it matters to Dragon Auto: keeps research and future company work on clear privacy terms. No confidential, customer, or staff detail goes into public searches, and staff analysis is used only to support people's decisions."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "A smaller pilot design for measuring the accuracy of the independent AI checker is prepared ahead of a full test. Not run."
+      ],
+      "notes": [
+        "Actual: decisions recorded, an added privacy block in the isolated research environment for one tool classified as potentially company-related, a check plan and an optional-data-sharing setting prepared, a usage estimate, and the plan for the final stage. No company system was touched.",
+        "Potential: a ranked set of recommendations showing what can help now, what must be in place before company data access, and what comes after."
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Ran the approved technical checks on made-up data, confirmed how AI assistants inherit settings and safety checks, and turned off optional data sharing in the isolated research environment",
+      "shipped": [
+        "Ran 3 approved technical checks on made-up data in 11 short test sessions, plus 3 follow-up checks after the privacy change.",
+        "Confirmed one privacy block added earlier in the isolated research environment, without opening the protected material.",
+        "Turned off 5 kinds of optional data sharing in the research environment and confirmed the research tools and safety limits still work.",
+        "Learned how an AI assistant's helper agents pick their effort level and which settings control it, and which safety checks see work started by an automated multi-step feature and which do not.",
+        "Why it matters to Dragon Auto: data protection. Optional data sharing is off in the research environment, and the checks confirm where the safety controls apply before any company data is involved. Knowing how effort levels are set also makes AI cost and quality more predictable."
+      ],
+      "fixed": [],
+      "inProgress": [],
+      "notes": [
+        "Actual: 3 checks completed and recorded, 1 privacy block confirmed, optional data sharing turned off in the research environment, and research and safety checks still passing. No company system was touched, and no new capability was adopted.",
+        "Potential: clearer rules for keeping automated features out of places their safety checks cannot see, and more predictable AI cost per task. The findings feed the final recommendations."
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Finished the AI capability research with 30 prioritized recommendations for Dragon Auto work, a cost and effort analysis of the AI team, and a plan for a local monitoring view",
+      "shipped": [
+        "Analyzed the AI team's recorded usage from 45 past runs to see where effort and cost go.",
+        "Mapped the records a monitoring view could use and what each must never contain.",
+        "Studied 4 more AI tools, screened 339 others, and wrote a ranked set of 30 recommendations in four tiers.",
+        "Researched a way to make AI reasoning depth consistent and recorded on every task, a local monitoring view of the AI team's cost and activity that is kept free of conversation content, and a test plan to measure the independent AI checker before relying on it.",
+        "Why it matters to Dragon Auto: each recommendation is tied to company questions (pipeline health, lead conversion and follow-up, automation failures, dashboards, and safe changes), and the set shows what can start now on made-up data and what must wait for authorized access."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "The recommended steps still need Tasha's approval and testing on made-up data first."
+      ],
+      "notes": [
+        "Actual: research notes and a decision list for Tasha. Nothing was installed, changed, or run against company data.",
+        "Potential: more reliable AI answers, with depth and cost known per task, and earlier detection of mistakes before AI-proposed changes go live."
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Closed the AI capability research after an independent review and record corrections, with a controlled, read-only first step into company work as the next milestone",
+      "shipped": [
+        "Kept the full research library: 43 capability studies and the screening of 339 tools.",
+        "Closed the research stage with a final list of recommendations, each marked as needed now, deferred, or rejected.",
+        "Split the recommendations into two stages. Read-only investigation of company questions can start without waiting for the AI team's internal improvements. Stronger safeguards apply only when AI work would change company systems: tested checking, recorded settings, and a rollback plan.",
+        "Why it matters to Dragon Auto: existing company tools and the existing test setup come first, so nothing gets rebuilt without need."
+      ],
+      "fixed": [
+        "Corrected the research record after an independent review: cost figures, the limits of a test plan, and evidence labels, across 27 notes."
+      ],
+      "inProgress": [
+        "Next milestone: controlled company integration. It starts with an approved read-only access path and an inventory of existing tools. Each step needs Tasha's approval."
+      ],
+      "notes": [
+        "Actual: a corrected and closed research record and a final recommendation list. Nothing was installed or changed, and no company data was used.",
+        "Potential: faster answers to pipeline, conversion, and automation questions, built on numbers from existing tools, and fewer mistakes reaching live systems once the independent check is tested."
+      ]
+    },
     {
       "date": "2026-11-28",
       "title": "Prepared a ready-to-run test kit and a tightened safety check for keeping AI sessions from messaging unrelated work sessions",
@@ -1817,11 +1930,11 @@
       },
       {
         "weekOf": "2026-11-23",
-        "sessions": 16,
-        "shipped": 57,
-        "fixed": 3,
-        "inProgress": 22,
-        "outcomes": 82
+        "sessions": 22,
+        "shipped": 85,
+        "fixed": 4,
+        "inProgress": 27,
+        "outcomes": 116
       }
     ]
   },
