@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-29T04:49:12.549Z",
+  "updated": "2026-11-29T05:44:53.112Z",
   "projects": [
     {
       "id": "night-shift",
@@ -1046,6 +1046,27 @@
   "sessions": [
     {
       "date": "2026-11-28",
+      "title": "Stopped an AI memory add-on from recording everyday command-line work sessions and set an automatic watch that warns if it returns",
+      "shipped": [
+        "Reviewed what an AI memory add-on had been keeping from everyday work sessions, without reading the records themselves.",
+        "Switched off 2 memory add-ons for new command-line work sessions and confirmed with a before-and-after test that new sessions there are no longer recorded.",
+        "Kept the existing records intact and private. They are kept for 30 days and then reviewed. Nothing is deleted automatically.",
+        "Set up an automatic check that runs several times a day and warns if the add-on comes back or its records grow. After a restart closed the older sessions, it reports all clear.",
+        "Reviewed the one item flagged for a private look. It needs no further action.",
+        "Finished the research paperwork: the capability research is recorded as closed, and all 13 of its summaries are on the work log.",
+        "Why it matters to Dragon Auto: data protection. Everyday AI sessions are where company work happens today, and nothing should keep a side record of that work. This clears the command-line part of the main data-protection item ahead of planning a controlled, read-only first step into company work."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "Switching the add-on off in the desktop app and checking that it stopped there. This is Tasha's manual step."
+      ],
+      "notes": [
+        "Actual: the add-ons are off for new command-line sessions, the test confirms it, the watch is running and reports all clear, and the existing records are preserved. Nothing was deleted. Desktop app recording has not been independently verified.",
+        "Potential: no background recording of company work by AI add-ons, with an early warning if one returns. Planning for the read-only first step into company work can start now; company access itself waits for its own approval."
+      ]
+    },
+    {
+      "date": "2026-11-28",
       "title": "Studied 15 AI tools and methods for checking AI work and for investigating pipelines and automation failures, and turned them into a testable plan for independent quality checks",
       "shipped": [
         "Studied 15 AI tools and methods in two groups: independent checking of AI work (11) and investigation methods for pipelines, lead follow-up, data quality, and automation failures (4).",
@@ -1930,11 +1951,11 @@
       },
       {
         "weekOf": "2026-11-23",
-        "sessions": 22,
-        "shipped": 85,
+        "sessions": 23,
+        "shipped": 92,
         "fixed": 4,
-        "inProgress": 27,
-        "outcomes": 116
+        "inProgress": 28,
+        "outcomes": 124
       }
     ]
   },
