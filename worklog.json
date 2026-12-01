@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T13:53:01.106Z",
+  "updated": "2026-12-01T23:36:37.831Z",
   "projects": [
     {
       "id": "night-shift",
@@ -190,7 +190,7 @@
       "id": "full-system-audit-august",
       "name": "Full-System Audit + Conversion Architecture",
       "status": "IN_PROGRESS",
-      "summary": "October 30: checked all 3,450 Rockclear cards and delivered a local HTML report with nine findings and exact review records. Confirmed 143 open cards without either owner, 25 Waiting cards without a complete callback handoff, incorrect win probabilities, and almost no structured loss reasons. Quote-delivery candidates remain review work; no CRM repairs or deployments were made. A second 10/30 audit read all 120 workflows and scored the Rockclear system 35 of 100: missed calls, written opt-outs, and failed texts fail with no alert, and a payment step still points at a deleted stage. On 11/17 the answer-fast lane's five-day test (11/2 to 11/6) was read: it flagged 25 tasks for Sean and 12 were real, short of the 8-in-10 bar, so it sends nothing to Sean. Tasha approved a rewritten plan the same day.",
+      "summary": "October 30: checked all 3,450 Rockclear cards and delivered a local HTML report with nine findings and exact review records. Confirmed 143 open cards without either owner, 25 Waiting cards without a complete callback handoff, incorrect win probabilities, and almost no structured loss reasons. Quote-delivery candidates remain review work; no CRM repairs or deployments were made. A second 10/30 audit read all 120 workflows and scored the Rockclear system 35 of 100: missed calls, written opt-outs, and failed texts fail with no alert, and a payment step still points at a deleted stage. On 11/17 the answer-fast lane's five-day test (11/2 to 11/6) was read: it flagged 25 tasks for Sean and 12 were real, short of the 8-in-10 bar, so it sends nothing to Sean. Tasha approved a rewritten plan the same day. On 12/01 a full read-only GHL audit (PDF report) found Meta rejecting 16 of the last 25 Won events and the old lead-spreadsheet workflow failing on every run; fixes wait on Tasha's go.",
       "blockedOn": "E8 needs Noah's configuration decision before scheduling: his latest janitor revision reports DRY_RUN=false, the new ledger runner correctly refuses to invoke it, and the old direct cron is paused. The next safe sequence is target dry-run, runner wiring, one supervised scheduled ledger, then a separate live-arm decision.",
       "progress": {
         "stage": "underway",
@@ -1045,6 +1045,26 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-12-01",
+      "title": "Audited the whole GHL account read-only and found Meta missing about 2 of 3 real sales and the busiest workflow failing on every run",
+      "shipped": [
+        "Ran a full read-only audit of the GHL account and its agency: 125 workflows (78 live, 47 drafts), 3 pipelines, 24,907 contacts, calendars, forms, and the phone, email, and Facebook connections. About 500 reads; nothing in GHL was changed.",
+        "Read the execution logs, not only the settings: 18 of the 36 workflows with live triggers actually ran in GHL's recent counter, and the core lead path (new leads, reply handling, vehicle estimates, proposals, Urable updates) is working.",
+        "Delivered a 13-page PDF report: every finding has its evidence, a recommendation, and who decides."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "Fixes wait on Tasha's go. The Meta event change needs a heads-up to Noah and the ad agency first, because their Meta reports will shift."
+      ],
+      "notes": [
+        "Found: Meta receives only about 1 in 3 sales. 16 of the last 25 \"Won\" sends (11/17 to 12/01) were rejected because they go out as lead events without a Facebook lead ID, and the paid-job send failed 5 of 9. Ads learn from these events, so most real sales are invisible to Meta.",
+        "Found: the old lead-spreadsheet workflow is the busiest in the account (13,058 runs) and its sheet step failed 48 of 48 times in the 12/01 sample.",
+        "Found: a staff reminder (workflow 05.2) is set to email the lead their own details. It has never run; switching it off closes it before it can.",
+        "Found: 42 live workflows have no trigger, 27 of them the finished 8/24 and 9/07 50%-off blasts. One wrong bulk add would resend an expired offer.",
+        "Counts on 12/01: 2,551 open cards (1,658 Rockclear, 770 in the old pipeline, 123 PeelClear), 164 unread conversations, and 261 Facebook lead-ad leads from 11/07 to 12/01."
+      ]
+    },
     {
       "date": "2026-11-29",
       "title": "Built a restricted, read-only AI workspace for future Dragon Auto analysis and finished testing it on made-up data: first stage closed, no company data used yet",
