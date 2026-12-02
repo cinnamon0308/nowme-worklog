@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T23:36:37.831Z",
+  "updated": "2026-12-02T16:19:16.976Z",
   "projects": [
     {
       "id": "night-shift",
@@ -190,7 +190,7 @@
       "id": "full-system-audit-august",
       "name": "Full-System Audit + Conversion Architecture",
       "status": "IN_PROGRESS",
-      "summary": "October 30: checked all 3,450 Rockclear cards and delivered a local HTML report with nine findings and exact review records. Confirmed 143 open cards without either owner, 25 Waiting cards without a complete callback handoff, incorrect win probabilities, and almost no structured loss reasons. Quote-delivery candidates remain review work; no CRM repairs or deployments were made. A second 10/30 audit read all 120 workflows and scored the Rockclear system 35 of 100: missed calls, written opt-outs, and failed texts fail with no alert, and a payment step still points at a deleted stage. On 11/17 the answer-fast lane's five-day test (11/2 to 11/6) was read: it flagged 25 tasks for Sean and 12 were real, short of the 8-in-10 bar, so it sends nothing to Sean. Tasha approved a rewritten plan the same day. On 12/01 a full read-only GHL audit (PDF report) found Meta rejecting 16 of the last 25 Won events and the old lead-spreadsheet workflow failing on every run; fixes wait on Tasha's go.",
+      "summary": "October 30: checked all 3,450 Rockclear cards and delivered a local HTML report with nine findings and exact review records. Confirmed 143 open cards without either owner, 25 Waiting cards without a complete callback handoff, incorrect win probabilities, and almost no structured loss reasons. Quote-delivery candidates remain review work; no CRM repairs or deployments were made. A second 10/30 audit read all 120 workflows and scored the Rockclear system 35 of 100: missed calls, written opt-outs, and failed texts fail with no alert, and a payment step still points at a deleted stage. On 11/17 the answer-fast lane's five-day test (11/2 to 11/6) was read: it flagged 25 tasks for Sean and 12 were real, short of the 8-in-10 bar, so it sends nothing to Sean. Tasha approved a rewritten plan the same day. On 12/01 a full read-only GHL audit (PDF report) found Meta rejecting 16 of the last 25 Won events and the old lead-spreadsheet workflow failing on every run; fixes wait on Tasha's go. Later on 12/01: wrote ready-to-approve fix plans for the Meta events (all 25 recent wins would count instead of 9) and for the vehicle-estimate service, whose code has no saved copy; both wait on Noah's choice and Tasha's go.",
       "blockedOn": "E8 needs Noah's configuration decision before scheduling: his latest janitor revision reports DRY_RUN=false, the new ledger runner correctly refuses to invoke it, and the old direct cron is paused. The next safe sequence is target dry-run, runner wiring, one supervised scheduled ledger, then a separate live-arm decision.",
       "progress": {
         "stage": "underway",
@@ -1045,6 +1045,26 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-12-01",
+      "title": "Turned two audit findings into ready-to-approve fix plans: sales missing from Meta, and a vehicle-estimate service with no saved copy",
+      "shipped": [
+        "Wrote a build plan for the Meta sales signal. Wins from Meta lead-form leads keep today's event, which went through 13 of 13 times. Every other win goes to Meta as a Purchase with the job's dollar value, so 25 of the last 25 wins would have counted instead of 9.",
+        "Traced all 21 rejected sends to their source: every one was a customer who did not come through a Meta lead form (quiz funnel, website, Google, Instagram, Zapier, other). The plan also stops paid jobs from sending twice and adds the dollar value that no send carries today.",
+        "Built each plan with a safe order: test on Meta's test screen first, build one step at a time in the GHL builder with a read-back after every save, check the next 10 wins, and a one-step undo.",
+        "Wrote a second build plan for the vehicle-estimate service that fills the size class and price on every new Rockclear card (567 runs in GHL's counter, 11 of 11 calls answered on 12/01): save its code, move it to an account Dragon Auto owns, and add an alarm so a stop is seen the same day instead of quietly sending every new card to manual sizing.",
+        "Added a plain-language explanation to the Meta plan of what 'accepted' and 'rejected' mean, and where to see each one in GHL's execution log."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "Meta fix: waits on Noah's choice (Purchase only for wins that did not come from a lead form, or for every win) and Tasha's go. The ad agency gets a heads-up first, because Purchase counts in their reports will jump.",
+        "Vehicle-estimate service: Tasha finds the hosting account it runs on, then its code gets saved and the alarm added. Only the move itself waits on Noah's pick of where it should live."
+      ],
+      "notes": [
+        "Found: the vehicle-estimate service's code is not saved anywhere we could find. The working copy was deleted in an 8/30 cleanup, there is no GitHub copy, and the service is not on the hosting login this computer uses. It still works today; the plan makes a saved copy the first step.",
+        "Corrected the 12/01 audit report: switching both Meta steps to Purchase, as the report said, would drop the signal that works for lead-form leads, so the plan keeps it for them. Nothing in GHL, Meta, or the hosting account was changed."
+      ]
+    },
     {
       "date": "2026-12-01",
       "title": "Audited the whole GHL account read-only and found Meta missing about 2 of 3 real sales and the busiest workflow failing on every run",
