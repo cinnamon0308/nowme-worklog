@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:57:44.766Z",
+  "updated": "2026-12-02T17:17:13.978Z",
   "projects": [
     {
       "id": "night-shift",
@@ -1045,6 +1045,25 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-12-02",
+      "title": "Finished the Meta page for Noah: before-and-after pictures of the GHL change, how Meta learns from each signal, and the GHL change marked as low-priority cleanup",
+      "shipped": [
+        "Added a before-and-after view of the GHL workflow: today's builder screenshot next to a drawing of the change, which adds 1 check and 1 end step on the Rocklear branch and leaves both triggers, the Meta step, the PeelClear branch, and the rest untouched.",
+        "Added a section on how Meta learns: Meta only uses a signal to find new people when an ad set aims at it. The table shows which ad set uses each signal (form leads, the Won signal in one $10-a-day ad set, the Purchase signal not yet known), and a chart compares weekly volume to Meta's guide of about 50 per ad set: Purchase about 28 a week, accepted Won signals 4 to 5 a week.",
+        "Reframed the GHL change as low-priority cleanup after Tasha asked why it was needed: Meta receives the same signals either way, so it only cleans about 8 errors a week out of GHL's log, and a wrongly built check could weaken the agency's signal. The page now says to wait for the agency's answer first."
+      ],
+      "fixed": [
+        "Corrected an earlier line of reasoning: missing Won signals only affect ad sets set to use them, which today looks like one small ad set, so they do not steer the main campaign."
+      ],
+      "inProgress": [
+        "Waits on Noah: send the 3 questions to the agency. Question 3 (whether any ad set aims at the Purchase signal) matters most.",
+        "Open check stays: 25 cards moved to Won from 11/17 to 12/01 against 11 bookings and paid jobs; a read-only match against Urable jobs is next (Claude's recommendation)."
+      ],
+      "notes": [
+        "Read-only. Nothing changed in GHL or Meta. Ad-set facts come from Noah's own notes, not from Meta."
+      ]
+    },
     {
       "date": "2026-12-02",
       "title": "Corrected the Meta finding: the Urable sender Noah built already reports every paid job to Meta with its price, so only a small extra signal from GHL fails",
