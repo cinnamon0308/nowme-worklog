@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:26:54.309Z",
+  "updated": "2026-12-02T17:28:03.273Z",
   "projects": [
     {
       "id": "night-shift",
@@ -1045,6 +1045,21 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-12-02",
+      "title": "Shared the Meta tracking page with everyone at Dragon Auto so Noah can read it and decide",
+      "shipped": [
+        "Tasha opened the Meta tracking page to anyone at Dragon Auto: https://claude.ai/artifact/ADpbax3Zy4pbQJWDJc3Nif",
+        "The page covers why GHL's Won signal fails for buyers who did not use a Meta lead form, why it barely matters with Noah's Urable sender live (57 Purchases with the price from 11/17 to 12/01), how Meta learns from each signal, the double Won sends, and 4 questions ready to copy for the ad agency."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "Waits on Noah: what Won should mean (A: the deposit, Claude's recommendation; B: the finished job), sending the 4 questions to the agency, and whether to do the low-priority cleanup."
+      ],
+      "notes": [
+        "The link opens only for people signed in to the Dragon Auto claude.ai account. No customer names on the page."
+      ]
+    },
     {
       "date": "2026-12-02",
       "title": "Re-checked all 25 Won sends to Meta card by card: no junk cards, but one sale can send Won twice, so Noah decides whether Won means the deposit or the finished job",
