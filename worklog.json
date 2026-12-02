@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:49:11.616Z",
+  "updated": "2026-12-02T16:57:44.766Z",
   "projects": [
     {
       "id": "night-shift",
@@ -1045,6 +1045,25 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-12-02",
+      "title": "Corrected the Meta finding: the Urable sender Noah built already reports every paid job to Meta with its price, so only a small extra signal from GHL fails",
+      "shipped": [
+        "Checked the Urable sender Noah built, live and read-only: all four of its Meta switches are on, and it recorded 57 Purchases with the job price from 11/17 to 12/01, plus Lead events for quiz and DM leads. Meta is not missing those sales.",
+        "Found who set up the GHL workflow that sends the extra Won signal: the ad agency's GHL account created it on 8/04. Its lead event works for lead-form buyers (9 of 9) and fails for everyone else, because they have no Facebook lead ID.",
+        "Rewrote the page for Noah around the smaller problem: an optional check so the workflow sends only lead-form buyers, which stops about 8 errors a week in GHL's log and changes nothing Meta receives, plus 3 questions for the agency."
+      ],
+      "fixed": [
+        "Corrects the 12/01 entries and the earlier 12/02 entry: Meta does not miss 2 of 3 sales, and sales do reach Meta with a price, through the Urable sender. The plan to add a Purchase step in GHL is withdrawn, because it would have made Meta count those sales twice."
+      ],
+      "inProgress": [
+        "Waits on Noah: add the check or leave it as it is, and send the 3 questions to the agency.",
+        "Open check stays: 25 cards moved to Won from 11/17 to 12/01 against 11 bookings and paid jobs in the weekly reports. Next step is a read-only match against Urable jobs (Claude's recommendation)."
+      ],
+      "notes": [
+        "Read-only. Nothing changed in GHL, in Meta, or in the Urable sender."
+      ]
+    },
     {
       "date": "2026-12-02",
       "title": "Turned the Meta missing-sales finding into a plain-language page for Noah, with 4 ready-to-send questions for the ad agency",
