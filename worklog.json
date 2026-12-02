@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:17:13.978Z",
+  "updated": "2026-12-02T17:26:54.309Z",
   "projects": [
     {
       "id": "night-shift",
@@ -1045,6 +1045,26 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-12-02",
+      "title": "Re-checked all 25 Won sends to Meta card by card: no junk cards, but one sale can send Won twice, so Noah decides whether Won means the deposit or the finished job",
+      "shipped": [
+        "Traced every Won run from 11/17 to 12/01 live, read-only: 25 runs are 24 people, and every one is a real paying customer ($1,135 to $3,916). The gap against about 11 bookings in the weekly reports comes from Won firing at two moments: when Urable records a payment, and when the job is finished.",
+        "Found that one sale can send Won to Meta twice: payment moves the card to Won, the card goes back to Booked, and the finished job moves it to Won again. 3 people were sent twice in two weeks (one lead-form buyer accepted by Meta both times), and 7 of the 24 cards sit in Booked now after a Won send, 2 of them lead-form buyers.",
+        "Confirmed the details the cleanup depends on: the contact field Facebook Lead ID is filled for all 9 accepted buyers and empty for all 15 rejected people; all 4 Meta steps in GHL are lead events with no price; the Won workflow lets the same card back in.",
+        "Updated the page for Noah with the timeline of a double send, his A or B choice (Won means the deposit, Claude's recommendation, or the finished job), and a 4th question for the ad agency."
+      ],
+      "fixed": [
+        "Closes the open check from the earlier 12/02 entries: the extra Won cards are real sales, not stray or service cards."
+      ],
+      "inProgress": [
+        "Waits on Noah: what Won should mean, and sending the 4 questions to the agency. Tasha builds the change once Noah and the agency agree.",
+        "What moves cards from Won back to Booked is not a GHL workflow and not a cloud job. Most likely the daily deposit-to-Booked check on Noah's Mac (his 9/19 note); not verified."
+      ],
+      "notes": [
+        "Read-only. Nothing changed in GHL or Meta. The temporary sign-in file and raw customer data were deleted after the check."
+      ]
+    },
     {
       "date": "2026-12-02",
       "title": "Finished the Meta page for Noah: before-and-after pictures of the GHL change, how Meta learns from each signal, and the GHL change marked as low-priority cleanup",
