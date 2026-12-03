@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:28:03.273Z",
+  "updated": "2026-12-03T20:56:27.329Z",
   "projects": [
     {
       "id": "night-shift",
@@ -405,7 +405,7 @@
       "id": "vehicle-lookup",
       "name": "Vehicle Quote Lookup",
       "status": "LIVE",
-      "summary": "Auto-quotes on GHL opportunity cards. Sep 10: all 25 cards in New Lead and Manual Quote Required read live. 7 already hold a Urable quote with no GHL trace (a person sent it), 3 never contacted, 5 with a failed first message and no retry, 16 with an unexecuted prior verdict. 19-action plan staged for approval. Sep 2: 382 fields replayed, 29 fixable, 8 blocked on price rows.",
+      "summary": "Auto-quotes on GHL opportunity cards. Dec 3: the Cloudflare estimate service's code is saved to a private Dragon Auto repo, and a new version matches Noah's 11/16 car list (129 sizes corrected, 289 cars added, Exotic and Classic sent to a hand quote); not live yet. Sep 10: all 25 cards in New Lead and Manual Quote Required read live. 7 already hold a Urable quote with no GHL trace (a person sent it), 3 never contacted, 5 with a failed first message and no retry, 16 with an unexecuted prior verdict. 19-action plan staged for approval. Sep 2: 382 fields replayed, 29 fixable, 8 blocked on price rows.",
       "blockedOn": "Eight price rows for Noah (card in Waiting on Noah) and the marine-gate fix; until then T. B.'s field stays deliberately broken and seven leads cannot be requoted.",
       "health": {
         "band": "watch",
@@ -416,7 +416,8 @@
         "whatWasDone": [
           "Price fix (EX90, Scat Pack, Corvette E-Ray, and aliases) was written and verified against test cases back on 07-10 through 07-13.",
           "07-16: verified the actual deploy chain. The 07-14 receiver deployment bundled the 1,814-line database, passed all 29 tests, and released revision 00043-sab. The deployed snapshot SHA matches the writable database.",
-          "08-10: corrected 8 Manual Quote Required vehicle descriptions in both GHL contact details and opportunity cards. All 16 field copies read back correctly, while stages, statuses, tags, and opportunity dollar values stayed unchanged."
+          "08-10: corrected 8 Manual Quote Required vehicle descriptions in both GHL contact details and opportunity cards. All 16 field copies read back correctly, while stages, statuses, tags, and opportunity dollar values stayed unchanged.",
+          "12-03: saved the Cloudflare estimate service's code to nathasia-afk/dragonauto-vehicle-lookup (private) and built a new version from Noah's 11/16 size list. Local tests: 0 cars lost, 77 size changes, 53 to Exotic, 26 newly matched. Not deployed."
         ],
         "needsImprovement": [
           "Add exact rows for Audi SQ6 e-tron, Saturn Vue, and Mercedes EQE SUV only after each quote tier is confirmed; the current matcher either blocks them or risks a wrong confident match."
@@ -1045,6 +1046,24 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-12-03",
+      "title": "Brought the vehicle-estimate service up to Noah's car list and saved its code: 129 wrong sizes fixed, ready to go live",
+      "shipped": [
+        "Tasha saved the vehicle-estimate service's code to a private repo on the Dragon Auto GitHub (nathasia-afk/dragonauto-vehicle-lookup). Until today the only copy lived on Cloudflare, so nobody could fix or rebuild it. No keys are in it.",
+        "Tasha rebuilt the service's car list from Noah's 11/16 size list: 1,611 cars, up from 1,333. 129 cars get a corrected size and 289 cars are new. Example: a BMW M4 or an Integra was getting the $1,295 small-car estimate on the card; it now gets the $1,435 sedan estimate.",
+        "Exotic cars (123 rows on Noah's list, every Corvette and Porsche 911 among them) and Classic cars (1996 or older) now go to a hand quote instead of a wrong price, because the booking page has no Exotic or Classic price (Claude's recommendation)."
+      ],
+      "fixed": [
+        "Tasha found and fixed a matching bug: a two-word make typed in full, such as Land Rover, never got an estimate. Those cars now get one. Fixed in the new code, not live yet."
+      ],
+      "inProgress": [
+        "Not live yet. Next: find which Cloudflare account hosts the service, then a go or no-go before card estimates change. The live code is saved next to the new code, so going back takes one step."
+      ],
+      "notes": [
+        "Tested on this Mac only: every car from the old list was run through the old and new code. No car that matched before stops matching; 77 change size, 53 move to Exotic, and 26 that matched nothing now get a price. Nothing deployed, no GHL change, no customer message."
+      ]
+    },
     {
       "date": "2026-12-02",
       "title": "Shared the Meta tracking page with everyone at Dragon Auto so Noah can read it and decide",
