@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17T19:20:33.015Z",
+  "updated": "2026-12-18T22:10:21.745Z",
   "projects": [
     {
       "id": "night-shift",
@@ -1047,6 +1047,25 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-12-18",
+      "title": "Removed 89 unused GHL tags after checking every contact, workflow, and code file: tags went from 1,129 to 1,040, and stale offers like \"30% discount\" no longer reach the AI reply drafter",
+      "shipped": [
+        "Audited all 1,129 GHL tags and 52 custom fields against all 25,116 contacts, 7,113 cards, 97 workflows, the forms, email templates, and 34,709 code files, and sorted each one into delete, check first, hold, or keep.",
+        "Deleted the 89 tags Tasha approved: 26 empty tags and 63 tags from finished campaigns and tests (the 9/07 sale-end blast, the 2024 holiday promo, old A/B test markers). They came off 2,604 contacts.",
+        "Ran it safely: backed up every tag and contact id first, deleted one test tag at a time before the batches, and checked after each delete that only that tag disappeared. No other tag was touched.",
+        "Kept the 732 Urable proposal markers and every tag a live workflow or the code uses, so the Urable pollers, cadence, and call sheet are unaffected."
+      ],
+      "fixed": [
+        "Finished the empty-tag cleanup Tasha approved on 10/21, which had never completed.",
+        "Stale tags such as \"30% discount\" and \"holiday 2024 promo\" no longer reach the AI reply drafter, which reads every tag on a contact as a current fact."
+      ],
+      "inProgress": [
+        "15 old status tags and 2 fields are probably safe but need one check; 38 tags and 3 fields stay on hold until the workflow or template that names them is cleaned. No field was deleted.",
+        "Each tag removal enrolled the contact in the old Master Spreadsheet workflow, whose Leadgentic sheet step already fails for everyone. No row was written and no customer got a message."
+      ],
+      "notes": []
+    },
     {
       "date": "2026-12-17",
       "title": "Lead-form check is live in both GHL workflows that report sales to Meta: buyers with no source or from the website quiz now skip a send Meta always refused, about 18 of every 22 errors",
