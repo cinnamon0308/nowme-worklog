@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-18T22:10:21.745Z",
+  "updated": "2026-12-19T18:43:48.349Z",
   "projects": [
     {
       "id": "night-shift",
@@ -1047,6 +1047,22 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-12-19",
+      "title": "Checked 15 more GHL tags one by one and removed 10 leftover 2025 labels from 418 contacts, including a \"booking confirmed\" tag that made new-lead alerts show bookings that did not exist",
+      "shipped": [
+        "Reviewed the 15 tags left as \"check first\" in yesterday's audit: who carries each one, their cards and won jobs, and where the notes mention it.",
+        "Deleted 10 on Tasha's approval: old labels from the July 2025 import and an old budget survey (booking confirmed, booking requested, ig, fb, and 6 smaller ones). They came off 418 contacts; tags went from 1,040 to 1,031.",
+        "Backed up every tag and contact id first and deleted one test tag before the rest; 24 sampled contacts were clean afterward."
+      ],
+      "fixed": [
+        "\"booking confirmed\" still showed in the new-lead Discord alerts (seen 11/25 on a returning lead) and told Sean a booking existed when none did. It is gone."
+      ],
+      "inProgress": [
+        "Kept 5 on purpose: the Dragon's Guild retroactive group (937 contacts, Noah's program), Jenn's three Dragon Care status tags, and the invalid-email marker. 38 tags and all custom fields are still on hold."
+      ],
+      "notes": []
+    },
     {
       "date": "2026-12-18",
       "title": "Removed 89 unused GHL tags after checking every contact, workflow, and code file: tags went from 1,129 to 1,040, and stale offers like \"30% discount\" no longer reach the AI reply drafter",
