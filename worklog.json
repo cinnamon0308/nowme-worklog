@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T18:25:53.181Z",
+  "updated": "2026-12-22T19:07:19.183Z",
   "projects": [
     {
       "id": "night-shift",
@@ -678,14 +678,14 @@
           "10-12: every publish now also pushes to a private repo on the Dragon Auto GitHub account, so Noah's Claude can read the log directly. A missed copy fails loudly and retries on the next run; 60 automated checks guard both pushes.",
           "10-13: added the Waiting on Noah watcher. Twice a day it checks each card against GitHub, Google Cloud, and Noah's vault, takes off any card whose proof is true, and keeps the proof in an archive. The first run cleared the GitHub invite card.",
           "10-25: added a gap check (npm run worklog:gaps) and a daily update that writes and publishes the missing entries. The scheduled run publishes on its own and notifies Tasha (her call); the schedule itself is still to be set up.",
-          "10-30: the publish check now refuses a customer's first name on its own, using 1,308 common first names and 5,085 scrambled first names from GHL contacts; staff, tools, and car models pass, and 105 checks cover it."
+          "10-30: the publish check now refuses a customer's first name on its own, using 1,308 common first names and 5,085 scrambled first names from GHL contacts; staff, tools, and car models pass, and 105 checks cover it.",
+          "12-22: tested the whole dashboard and put 9 fixes live. Every system card opens, hidden write-ups show, days count by the calendar, and the page rests when nobody touches it (0.4% of one processor core in testing, down from 11 to 25%). 3 new checks guard this, 29 in all for the page."
         ],
         "needsImprovement": [
           "No fixed finish line; this tool keeps growing as new needs come up."
         ],
         "watchFor": [
-          "Every change here needs two manual steps to go live: re-paste dashboard.html into GHL, and republish worklog.json through the sidebar panel.",
-          "An armed KPI card whose start week has passed must carry a heldOn reason in worklog.json. Without one it renders 'No reason recorded for the delay' on a page Noah reads, and a check fails the build.",
+          "After any change to the page's code, update its version stamp in index.html and run the three check suites before publishing. The log itself publishes on its own after every session.",
           "Never hand-edit a stage's robot roster on the pipeline map. Rosters are computed from each robot's reads and writes plus the robots named in a stage's entry and exit rows; editing the stage puts the two copies back out of step, which is the bug this replaced."
         ]
       }
@@ -1009,6 +1009,25 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-12-22",
+      "title": "Fixed 9 problems on this dashboard: 2 system cards that would not open, 4 that hid their write-ups, and a glowing dot that kept the computer working while the page sat open",
+      "shipped": [
+        "Measured the dashboard's speed, memory, and processor use on a test copy, then put 9 fixes live. In testing, a page left open now uses 0.4% of one processor core, down from 11 to 25%.",
+        "In a slow-phone test, a reload now takes 0.4 seconds, down from 0.7, because the page downloads the log again only when it has changed.",
+        "On a phone, the menu now fills the screen with links big enough to tap, and the home page text no longer touches the edge of the card.",
+        "Added 3 automatic checks for this page. One opens all 31 system cards, because the old 26 checks passed while 2 cards were dead."
+      ],
+      "fixed": [
+        "Automation Registry and Weekend Desk did nothing when clicked. Both open now.",
+        "GA4 Lead Tracking, Deposit Lane, Quiz Lead Email Follow-Up, and Make-Blast Reply Alerts said \"Nothing logged yet\" while their write-ups were hidden. All 4 show now.",
+        "Every morning until noon, yesterday's work was labeled \"Today's work\" and waiting times read one day short. Both now count calendar days."
+      ],
+      "inProgress": [
+        "10 more suggestions are waiting for Tasha's choice. The first is whether to correct or remove the Pipeline Map, which was last updated August 1."
+      ],
+      "notes": []
+    },
     {
       "date": "2026-12-19",
       "title": "Checked 15 more GHL tags one by one and removed 10 leftover 2025 labels from 418 contacts, including a \"booking confirmed\" tag that made new-lead alerts show bookings that did not exist",
