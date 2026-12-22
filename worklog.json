@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T19:16:56.375Z",
+  "updated": "2026-12-22T19:33:18.136Z",
   "projects": [
     {
       "id": "night-shift",
@@ -461,11 +461,11 @@
       "id": "coverage-ledger",
       "name": "Coverage Ledger (C17)",
       "status": "LIVE",
-      "summary": "Root cause of the standing FAIL found 07-19: 114 of the 143 uncovered leads are hot proposal-openers stalled by one cadence bug (the hot ladder ends with nowhere to go), and 13 more were created with no owner by the after-hours workflow. The self-heal machinery shipped the same day: the Monday triage can now propose the fixes automatically (gated off until the one-time sweep runs), the engine fix is a one-paste block waiting on Noah, and two 15-minute GHL workflows plug both leaks at the source.",
-      "blockedOn": "Hot-ladder engine fix is now LIVE (orchestrator revision 00041, deployed 2026-07-20). Remaining: Tasha builds the two guard workflows (spec ready) and, once Sean has his stage rule, runs the one-time sweep (plan preview generated: 252 corrective actions, 69 ghost proposals listed by name for strike-through).",
+      "summary": "Root cause of the standing FAIL found 07-19: 114 of the 143 uncovered leads are hot proposal-openers stalled by one cadence bug (the hot ladder ends with nowhere to go), and 13 more were created with no owner by the after-hours workflow. The self-heal machinery shipped the same day: the Monday triage can now propose the fixes automatically (gated off until the one-time sweep runs), Noah's engine fix has been live since July, and two 15-minute GHL workflows plug both leaks at the source.",
+      "blockedOn": "Hot-ladder engine fix is now LIVE (orchestrator revision 00041, deployed 2026-07-20). Remaining for Tasha: build the two guard workflows (spec ready), then make a fresh cleanup list and run it once. The 7/19 list (252 actions, 69 ghost proposals) is too old to use.",
       "health": {
         "band": "at-risk",
-        "reason": "The backlog and the daily inflow (~5 stalled hot buyers/day) are still live until the sweep executes and Noah redeploys the orchestrator. The engine fix is already applied on his disk (July 19, verified); one redeploy makes it live. Everything else is built, tested, and staged."
+        "reason": "Open leads still end up with nobody working them. The 7/30 rescue handed 146 stalled leads to a person, but with no task and no owner, so the daily check still counts them. Noah's engine fix has been live since July. The cleanup list from 7/19 is too old to run, so a new one comes first."
       },
       "detail": {
         "goal": "Make sure every active lead is actually being touched by some system or rep, a safety net for leads nothing is covering.",
@@ -479,7 +479,8 @@
           "07-19: generated the full sweep preview from live data: 252 corrective actions covering all 143 leads, 73 tasks staggered Jul 27 through Aug 5, 69 oldest ghost-candidates listed by name for human strike-through. Nothing executes until Sean's rule lands and Tasha approves the dry-run.",
           "07-19: wrote and sandbox-tested the one-paste engine fix for Noah that stops the 5-a-day stall at its source (applied to a copy, compiled, five behavioral checks passed, round-tripped from the published note).",
           "07-19: closed three stale card items: the deploy preflight now exists and gates every deploy (canonical-env assert), C17_MODE=enforce is asserted against the live service daily, and the C15 admission guard heartbeat shipped behind its flag.",
-          "Noah ran the hot-ladder fix script (July 19): patch applied, backed up, and compiled on his machine, verified by Tasha through the synced vault copy (all three code markers present, broken row gone)."
+          "Noah ran the hot-ladder fix script (July 19): patch applied, backed up, and compiled on his machine, verified by Tasha through the synced vault copy (all three code markers present, broken row gone).",
+          "Noah redeployed the robot (orchestrator revision 00041, 7/20), so the engine fix is live."
         ],
         "needsImprovement": [
           "The durable state read is working, but the no-post verification still returned C17 FAIL and C2 FAIL. Pull the fresh lead-level list before cleanup instead of reusing the dated 124-lead count from 07-16."
@@ -488,9 +489,8 @@
           "Done means, measured on the daily report: uncovered at or below 10 with nothing older than 14 days for a week after the sweep; zero new cadence:transition-none tags for 14 days after Noah's deploy; zero NO_OWNER rows for 14 days; two consecutive Mondays where the C17 block executes same-day on one approval. Then retire the backstop workflow and flip this card healthy."
         ],
         "whatsLeft": [
-          "Noah: one redeploy of the cadence orchestrator (card on the dashboard). He already ran the fix script successfully on July 19; the patched file is on his disk and verified, but the cloud robot still runs the July 18 code until he redeploys.",
           "Tasha: build the two guard workflows in the GHL UI (~30 min, spec in the vault): the Hot Ladder Exhaust Backstop (interim, catches each newly stalled lead nightly) and the Ownerless Opp Guard (permanent, plus setting the owner in the after-hours workflow itself).",
-          "Run the one-time coverage sweep after Sean's rule lands: regenerate fresh, review the 69 named ghost proposals, executor dry-run, approve, --live. First task due dates Mon Jul 27.",
+          "Run the one-time coverage sweep from a fresh list. Sean's stage rule has been in place since 7/21, and the 7/19 list is too old to run. Then review, dry-run, approve, and run it live.",
           "Flip C17_TRIAGE_PROPOSE to 1 (deploy default + canonical-env, same commit) the Monday after the sweep, so the weekly triage keeps coverage at zero on one approval.",
           "Registry guards, amended honestly: the C15 heartbeat shipped gated, but config/stage-move-contracts.json and per-destination generalization remain a later effort."
         ],
@@ -680,7 +680,8 @@
           "10-25: added a gap check (npm run worklog:gaps) and a daily update that writes and publishes the missing entries. The scheduled run publishes on its own and notifies Tasha (her call); the schedule itself is still to be set up.",
           "10-30: the publish check now refuses a customer's first name on its own, using 1,308 common first names and 5,085 scrambled first names from GHL contacts; staff, tools, and car models pass, and 105 checks cover it.",
           "12-22: tested the whole dashboard and put 9 fixes live. Every system card opens, hidden write-ups show, days count by the calendar, and the page rests when nobody touches it (0.4% of one processor core in testing, down from 11 to 25%). 3 new checks guard this, 29 in all for the page.",
-          "12-22: took the Pipeline Map down (Tasha's decision). It was last updated August 1, and 3 things on it no longer matched the real pipeline. The site now has 4 pages: Latest work, Waiting on Noah, Systems, and Tasha's log."
+          "12-22: took the Pipeline Map down (Tasha's decision). It was last updated August 1, and 3 things on it no longer matched the real pipeline. The site now has 4 pages: Latest work, Waiting on Noah, Systems, and Tasha's log.",
+          "12-22: put each system's health word on its card and moved the ones that need attention to the top (Tasha's decision). 32 checks now guard the page."
         ],
         "needsImprovement": [
           "No fixed finish line; this tool keeps growing as new needs come up."
@@ -777,10 +778,10 @@
       "name": "Weekend Desk",
       "status": "IN_PROGRESS",
       "summary": "Answers weekend messages in minutes instead of Monday. Sean works Mon-Fri but messages arrive Fri-Sun: the weekend of Aug 28-30 brought 205 messages from 69 people with nobody on. It reads the weekend, decides who actually needs a reply, drafts one, and posts it to Discord as its own card. A human taps a thumbs up and their name signs the message. Two versions exist: the n8n build from August (blocked since 8/26 on a paid subscription and Anthropic credit) and Echo, plain Python plus a Discord bot, which needs neither — the price is read straight from the proposal document rather than generated, and the approval is a named person rather than an anonymous button. Echo now drafts, checks the real Urable calendar before naming a time, and has run end to end on a live record: email in, draft posted, thumbs up, signature resolved, thread re-read, final message printed. It has no send function — not disabled, absent.",
-      "blockedOn": "Nothing technical, and nothing that blocks further building. Two items are Noah's: authorizing the bot on the Dragon Auto server, which needs Manage Server that Tasha does not have; and who may approve a send — his client-reply skill says nothing goes out without his explicit go, while this design lets anyone in the channel approve with their own name as the signature. Sent to him 2026-09-02. Restricting approval to him is a one-line change.",
+      "blockedOn": "Nothing technical, and nothing that blocks further building. One item is Noah's: who may approve a send. His client-reply skill says nothing goes out without his explicit go, while this design lets anyone in the channel approve with their own name as the signature. Sent to him 2026-09-02. Restricting approval to him is a one-line change. The bot has been on the Dragon Auto server since 9/05.",
       "health": {
         "band": "at-risk",
-        "reason": "The reading half is verified on real data end to end, including the part believed impossible — the customer's own quoted price, proven against three live proposals. The writing half now exists and has been exercised on a live record with a real thumbs up. Band stays at-risk for one honest reason: no draft has yet been judged by anyone other than its author, and 56 adversarial variants are still only the failures we could imagine. The four bugs found by sending one real email, and the nurture-reply bug found by Tasha describing customer behaviour, were all invisible to that imagination."
+        "reason": "Nobody but its author has judged a draft yet, and its 56 trick tests cover only the failures we could imagine. Those tests missed the four bugs found by sending one real email, and the nurture-reply bug Tasha found by describing how customers behave. The reading half is verified on real data end to end, including the customer's own quoted price, checked against three live proposals. The writing half has run on a live record with a real thumbs up."
       },
       "detail": {
         "goal": "A weekend customer asking a question gets a real answer the same hour, in our voice, at a price we actually quoted them — and no machine ever texts anyone unsupervised.",
@@ -1016,16 +1017,18 @@
         "Measured the dashboard's speed, memory, and processor use on a test copy, then put 9 fixes live. In testing, a page left open now uses 0.4% of one processor core, down from 11 to 25%.",
         "In a slow-phone test, a reload now takes 0.4 seconds, down from 0.7, because the page downloads the log again only when it has changed.",
         "On a phone, the menu now fills the screen with links big enough to tap, and the home page text no longer touches the edge of the card.",
-        "Added 3 automatic checks for this page. One opens all 31 system cards, because the old 26 checks passed while 2 cards were dead.",
-        "Took the Pipeline Map page down. It was last updated August 1, and 3 things on it were wrong. For example, it said 14 days of silence moves a lead to Lost Ghost, but that was turned off on August 3. Now nobody can plan a follow-up from an old rule, and the site has a third less code to load."
+        "Added 6 automatic checks for this page, 32 in all. One opens all 31 system cards, because the old 26 checks passed while 2 cards were dead. Another fails if a system that needs attention is not at the top.",
+        "Took the Pipeline Map page down. It was last updated August 1, and 3 things on it were wrong. For example, it said 14 days of silence moves a lead to Lost Ghost, but that was turned off on August 3. Now nobody can plan a follow-up from an old rule, and the site has a third less code to load.",
+        "Put each system's health word (HEALTHY, WATCH, or AT RISK) on its card and moved the ones that need attention to the top. The 2 at-risk systems were the 15th and 25th of 31 cards. Now they are the first two Noah sees, and opening a card says why."
       ],
       "fixed": [
         "Automation Registry and Weekend Desk did nothing when clicked. Both open now.",
         "GA4 Lead Tracking, Deposit Lane, Quiz Lead Email Follow-Up, and Make-Blast Reply Alerts said \"Nothing logged yet\" while their write-ups were hidden. All 4 show now.",
-        "Every morning until noon, yesterday's work was labeled \"Today's work\" and waiting times read one day short. Both now count calendar days."
+        "Every morning until noon, yesterday's work was labeled \"Today's work\" and waiting times read one day short. Both now count calendar days.",
+        "Corrected the text on both at-risk cards before moving them up. They still asked Noah for 2 steps he finished months ago: the robot redeploy in July and the bot's server access in September."
       ],
       "inProgress": [
-        "9 more suggestions are waiting for Tasha's choice. The first one shows on each system card whether it is healthy or needs attention, and puts the ones that need attention on top."
+        "8 more suggestions are waiting for Tasha's choice. The first one fixes the \"Last update\" line, which shows the same time on all 31 system cards."
       ],
       "notes": []
     },
