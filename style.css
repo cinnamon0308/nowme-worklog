@@ -246,7 +246,9 @@ body {
 .wvd-refresh-mini:active { transform: translateY(1px); }
 .wvd-refresh-mini.wvd-spin svg { animation: wvdSpin 0.85s linear infinite; }
 .wvd-source-count { display: flex; align-items: center; gap: 7px; padding: 8px 6px 6px; color: var(--wvd-muted); font-size: 13.5px; }
-.wvd-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--wvd-green); box-shadow: 0 0 0 4px rgb(168 224 95 / 0.1); animation: wvdPulse 2.4s ease-in-out infinite; }
+.wvd-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--wvd-green); box-shadow: 0 0 0 4px rgb(168 224 95 / 0.1);
+  animation: wvdPulse 2.4s ease-in-out 3;
+}
 
 .wvd-user-chip {
   display: grid;
@@ -856,17 +858,17 @@ body {
 #wvd-root .wvd-pm-ghost-chip.wvd-pm-write, #wvd-root .wvd-pm-ghost-chip.wvd-pm-read { border: 0 !important; box-shadow: none; color: var(--wvd-green); }
 
 /* Jump chips: stage/robot links inside the detail modal */
-#wvd-root .wvd-pm-jump-row { display: flex; align-items: baseline; gap: 8px 12px; flex-wrap: wrap; }
-#wvd-root .wvd-pm-jump-row + .wvd-pm-jump-row { margin-top: 8px; }
-#wvd-root .wvd-pm-jump-label { flex: 0 0 108px; color: var(--wvd-faint); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
-#wvd-root .wvd-pm-jump-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-#wvd-root .wvd-pm-jump { appearance: none; padding: 7px 12px; min-height: 36px; border: 1px solid var(--wvd-border-soft); border-radius: 999px; background: var(--wvd-surface); color: var(--wvd-text-soft); font: 500 11.5px 'Poppins', sans-serif; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
-#wvd-root .wvd-pm-jump:hover { background: var(--wvd-panel-raised); border-color: var(--wvd-border); color: var(--wvd-text); }
-#wvd-root .wvd-pm-jump:focus-visible { outline: 2px solid var(--wvd-green); outline-offset: 2px; }
-#wvd-root .wvd-pm-jump-w { border-color: color-mix(in srgb, var(--wvd-green) 45%, transparent); color: var(--wvd-green); }
-#wvd-root .wvd-pm-jump-w:hover { border-color: var(--wvd-green); color: var(--wvd-green); }
-#wvd-root .wvd-pm-jump-r { border-color: color-mix(in srgb, var(--wvd-blue) 45%, transparent); color: var(--wvd-blue); }
-#wvd-root .wvd-pm-jump-r:hover { border-color: var(--wvd-blue); color: var(--wvd-blue); }
+.wvd-pm-jump-row { display: flex; align-items: baseline; gap: 8px 12px; flex-wrap: wrap; }
+.wvd-pm-jump-row + .wvd-pm-jump-row { margin-top: 8px; }
+.wvd-pm-jump-label { flex: 0 0 108px; color: var(--wvd-faint); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+.wvd-pm-jump-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wvd-pm-jump { appearance: none; padding: 7px 12px; min-height: 36px; border: 1px solid var(--wvd-border-soft); border-radius: 999px; background: var(--wvd-surface); color: var(--wvd-text-soft); font: 500 11.5px 'Poppins', sans-serif; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.wvd-pm-jump:hover { background: var(--wvd-panel-raised); border-color: var(--wvd-border); color: var(--wvd-text); }
+.wvd-pm-jump:focus-visible { outline: 2px solid var(--wvd-green); outline-offset: 2px; }
+.wvd-pm-jump-w { border-color: color-mix(in srgb, var(--wvd-green) 45%, transparent); color: var(--wvd-green); }
+.wvd-pm-jump-w:hover { border-color: var(--wvd-green); color: var(--wvd-green); }
+.wvd-pm-jump-r { border-color: color-mix(in srgb, var(--wvd-blue) 45%, transparent); color: var(--wvd-blue); }
+.wvd-pm-jump-r:hover { border-color: var(--wvd-blue); color: var(--wvd-blue); }
 
 /* Clear affordance on the active-robot summary bar */
 #wvd-root .wvd-pm-robot-summary.wvd-pm-on { position: relative; padding-right: 50px; }
@@ -928,9 +930,10 @@ body {
   #wvd-root { display: block; height: 100vh; height: 100dvh; overflow: hidden; }
   #wvd-root .wvd-dashboard { height: 100%; overflow: hidden; }
   #wvd-root .wvd-content { height: 100%; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  #wvd-root .wvd-sidebar { position: absolute; inset: 0 auto 0 0; width: min(290px, 86%); height: auto; overflow: hidden; transform: translateX(-105%); transition: transform 220ms ease; }
+  #wvd-root .wvd-sidebar { position: absolute; inset: 0 auto 0 0; width: min(290px, 86%); height: auto; align-self: stretch; overflow: hidden; transform: translateX(-105%); transition: transform 220ms ease; }
   #wvd-root .wvd-sidebar.wvd-sidebar-open { transform: translateX(0); }
-  #wvd-root .wvd-sidebar-close { display: grid; }
+  #wvd-root .wvd-sidebar-close { display: grid; width: 44px; height: 44px; margin: -6px -8px -6px 0; }
+  #wvd-root .wvd-nav a { min-height: 44px; }
   #wvd-root .wvd-nav-scrim.wvd-show { position: absolute; inset: 0; z-index: 25; display: block; border: 0; background: rgb(0 0 0 / 0.64); }
   #wvd-root .wvd-menu { display: grid; }
 }
@@ -944,7 +947,7 @@ body {
   #wvd-root .wvd-date-badge { grid-column: 2; justify-self: start; }
   #wvd-root .wvd-latest-title h2 { overflow: visible; text-overflow: clip; white-space: normal; }
   #wvd-root .wvd-latest-groups, #wvd-root .wvd-breakdown-grid { grid-template-columns: 1fr; }
-  #wvd-root .wvd-latest-group { border-right: 0; padding-left: 0; padding-right: 0; border-bottom: 1px solid var(--wvd-border-soft); padding-bottom: 12px; margin-bottom: 12px; }
+  #wvd-root .wvd-latest-group { border-right: 0; border-bottom: 1px solid var(--wvd-border-soft); padding-bottom: 12px; margin-bottom: 12px; }
   #wvd-root .wvd-latest-group:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
   #wvd-root .wvd-session-stats { flex-direction: column; align-items: stretch; gap: 16px; }
   #wvd-root .wvd-session-stat-divider { display: none; }
@@ -965,8 +968,8 @@ body {
   #wvd-root .wvd-session summary { grid-auto-rows: min-content; row-gap: 4px; }
   #wvd-root .wvd-session-day-body { margin-left: 0; }
   #wvd-root .wvd-footer { flex-direction: column; gap: 7px; }
-  #wvd-root .wvd-modal-overlay { padding: 14px; }
-  #wvd-root .wvd-modal-card { padding: 22px 18px 20px; max-height: 88vh; }
+  .wvd-modal-overlay { padding: 14px; }
+  .wvd-modal-card { padding: 22px 18px 20px; max-height: 88vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {

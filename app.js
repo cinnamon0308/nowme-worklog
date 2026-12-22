@@ -51,7 +51,8 @@
     if (!value) return null;
     const date = new Date(value.length === 10 ? value + 'T12:00:00' : value);
     if (isNaN(date)) return null;
-    return Math.max(0, Math.floor((Date.now() - date.getTime()) / 86400000));
+    const day = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.max(0, Math.round((day(new Date()) - day(date)) / 86400000));
   }
   function agoLabel(value) {
     const days = daysSince(value);
@@ -553,11 +554,12 @@
     if (!items || !items.length) return '';
     return items.map((item) => '<div class="wvd-outcome-card ' + className + '"><span class="wvd-outcome-icon">' + iconSvg + '</span><p class="wvd-outcome-text">' + esc(item) + '</p></div>').join('');
   }
+  function noteText(session) { return [].concat(session.notes || []).filter(Boolean).join(' '); }
   function dayEntryHtml(session) {
     const shippedItems = session.shipped || [];
     const fixedItems = session.fixed || [];
     const progressItems = session.inProgress || [];
-    const hasNotes = Boolean(session.notes);
+    const hasNotes = Boolean(noteText(session));
     const completedCount = shippedItems.length + fixedItems.length;
 
     const chips = [];
@@ -574,7 +576,7 @@
     const rightHeaderLabel = progressItems.length ? 'In progress (' + progressItems.length + ')' : (hasNotes ? 'Context' : '');
     const leftHtml = outcomeCards('wvd-shipped', icons.shipped, shippedItems) + outcomeCards('wvd-fixed', icons.fixed, fixedItems);
     const rightHtml = outcomeCards('wvd-progress', '<span class="wvd-outcome-dot"></span>', progressItems) +
-      (hasNotes ? '<div class="wvd-context-card"><div class="wvd-context-label">' + icons.note + 'Context</div><p class="wvd-context-text">' + esc(session.notes) + '</p></div>' : '');
+      (hasNotes ? '<div class="wvd-context-card"><div class="wvd-context-label">' + icons.note + 'Context</div><p class="wvd-context-text">' + esc(noteText(session)) + '</p></div>' : '');
 
     const hasLeft = Boolean(completedLabel);
     const hasRight = Boolean(rightHeaderLabel);
@@ -970,13 +972,14 @@
       '</div>';
   }
   function detailList(items, emptyText) {
+    if (typeof items === 'string') items = items.trim() ? [items] : [];
     if (items && items.length) return '<ul class="wvd-modal-list">' + items.map((item) => '<li>' + esc(item) + '</li>').join('') + '</ul>';
     return '<p class="wvd-modal-empty-line">' + esc(emptyText) + '</p>';
   }
   function buildProjectModalHtml(project) {
     const status = String(project.status || '').toLowerCase();
     const label = { live: 'LIVE', in_progress: 'IN PROGRESS', observation: 'OBSERVATION', blocked: 'BLOCKED' }[status] || project.status;
-    const detail = project.detail || {};
+    const detail = typeof project.detail === 'string' ? { whatWasDone: project.detail } : (project.detail || {});
     const percent = status !== 'live' ? checklistPercent(detail.whatWasDone, detail.whatsLeft) : null;
     const scoreHtml = status === 'live'
       ? (project.health ? scoreRow(healthMeta(project.health.band), project.health.reason) : '')
@@ -1619,7 +1622,7 @@
             latestGroup('wvd-fixed', 'Fixed', session.fixed) +
             latestGroup('wvd-progress', 'In progress', session.inProgress) +
           '</div>' +
-          (session.notes ? '<div class="wvd-latest-notes">Context: ' + esc(session.notes) + '</div>' : '') +
+          (noteText(session) ? '<div class="wvd-latest-notes">Context: ' + esc(noteText(session)) + '</div>' : '') +
           '</article>';
       }).join('');
 
@@ -1756,7 +1759,7 @@
     const banner = $('wvdBanner');
     refresh.classList.add('wvd-spin');
     try {
-      const response = await fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      const response = await fetch(DATA_URL, { cache: 'no-cache' });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const nextData = await response.json();
       if (!nextData || nextData.version !== 1) throw new Error('unexpected data version');
