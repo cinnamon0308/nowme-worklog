@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T19:33:18.136Z",
+  "updated": "2026-12-22T19:37:17.299Z",
   "projects": [
     {
       "id": "night-shift",
@@ -465,7 +465,7 @@
       "blockedOn": "Hot-ladder engine fix is now LIVE (orchestrator revision 00041, deployed 2026-07-20). Remaining for Tasha: build the two guard workflows (spec ready), then make a fresh cleanup list and run it once. The 7/19 list (252 actions, 69 ghost proposals) is too old to use.",
       "health": {
         "band": "at-risk",
-        "reason": "Open leads still end up with nobody working them. The 7/30 rescue handed 146 stalled leads to a person, but with no task and no owner, so the daily check still counts them. Noah's engine fix has been live since July. The cleanup list from 7/19 is too old to run, so a new one comes first."
+        "reason": "Open leads still end up with nobody working them. The 7/30 rescue handed 146 stalled leads to a person, but with no task and no owner, so the daily check kept counting them. Noah's engine fix has been live since July. The cleanup list from 7/19 is too old to run, so a new one comes first."
       },
       "detail": {
         "goal": "Make sure every active lead is actually being touched by some system or rep, a safety net for leads nothing is covering.",
