@@ -524,8 +524,11 @@ body {
 /* Icon on the left, status pill + title stacked to its right (matches the reference). */
 .wvd-sys-head { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 14px; }
 .wvd-sys-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--wvd-project-color) 24%, transparent); background: color-mix(in srgb, var(--wvd-project-color) 13%, transparent); color: var(--wvd-project-color); }
-.wvd-sys-headtext { display: flex; min-width: 0; flex-direction: column; gap: 7px; padding-top: 2px; }
-.wvd-sys-pill { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 0; background: transparent; color: var(--wvd-project-color); font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; white-space: nowrap; }
+.wvd-sys-headtext { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; gap: 7px; padding-top: 2px; }
+/* Status on the left, health on the right. The fixed height keeps titles level when a card has no health word. */
+.wvd-sys-state { display: flex; min-height: 21px; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.wvd-project.wvd-atrisk .wvd-sys-pill { color: var(--wvd-text-soft); }
+.wvd-sys-pill { display: inline-flex; align-items: center; gap: 6px; padding: 0; background: transparent; color: var(--wvd-project-color); font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; white-space: nowrap; }
 .wvd-sys-dot { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: currentColor; }
 .wvd-sys-title { margin-bottom: 0; color: var(--wvd-text); font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
 .wvd-project-summary { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; color: var(--wvd-muted); font-size: 13px; line-height: 1.6; }

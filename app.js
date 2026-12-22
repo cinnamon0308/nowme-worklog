@@ -882,9 +882,18 @@
     const inner = SYS_ICONS[id] || '<rect x="4" y="4" width="16" height="16" rx="3"/>';
     return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
   }
+  function isAtRisk(project) {
+    return Boolean(project.health && project.health.band === 'at-risk');
+  }
+  /* Systems that need attention come first: at risk, then blocked, then on watch. Everything else
+     keeps the order it has in the log. */
+  function sysUrgency(project) {
+    if (isAtRisk(project)) return 0;
+    if (String(project.status || '').toLowerCase() === 'blocked') return 1;
+    return project.health && project.health.band === 'watch' ? 2 : 3;
+  }
   function sysStatus(project) {
     const status = String(project.status || '').toLowerCase();
-    if (status === 'live' && project.health && project.health.band === 'at-risk') return { label: 'AT RISK', tone: 'red', atrisk: true };
     if (status === 'live') return { label: 'LIVE', tone: 'green' };
     if (status === 'in_progress') return { label: 'IN PROGRESS', tone: 'gold' };
     if (status === 'observation') return { label: 'OBSERVATION', tone: 'blue' };
@@ -980,15 +989,16 @@
     const label = { live: 'LIVE', in_progress: 'IN PROGRESS', observation: 'OBSERVATION', blocked: 'BLOCKED' }[status] || project.status;
     const detail = typeof project.detail === 'string' ? { whatWasDone: project.detail } : (project.detail || {});
     const percent = status !== 'live' ? checklistPercent(detail.whatWasDone, detail.whatsLeft) : null;
-    const scoreHtml = status === 'live'
-      ? (project.health ? scoreRow(healthMeta(project.health.band), project.health.reason) : '')
+    const healthHtml = project.health ? scoreRow(healthMeta(project.health.band), project.health.reason) : '';
+    const progressHtml = status === 'live' ? ''
       : (percent !== null
         ? miniProgressHtml(percent, { label: 'Progress', caption: 'Based on checklist items done vs. left, not effort-weighted.' })
         : (project.progress ? scoreRow(stageMeta(project.progress.stage), project.progress.reason) : ''));
-    const isUrgent = status === 'live' && project.health && project.health.band === 'at-risk';
+    const isUrgent = isAtRisk(project);
     return '<div class="wvd-modal-top"><h2 id="wvdProjectModalTitle">' + esc(project.name) + '</h2><span class="wvd-status-pill">' + esc(label) + '</span></div>' +
       '<p class="wvd-modal-summary">' + esc(project.summary || '') + '</p>' +
-      scoreHtml +
+      healthHtml +
+      progressHtml +
       (detail.goal ? '<div class="wvd-modal-section"><div class="wvd-body-label">Goal</div><p class="wvd-modal-text">' + esc(detail.goal) + '</p></div>' : '') +
       '<div class="wvd-modal-section"><div class="wvd-body-label">What was done</div>' + detailList(detail.whatWasDone, 'Nothing logged yet.') + '</div>' +
       (detail.whatsLeft && detail.whatsLeft.length ? '<div class="wvd-modal-section"><div class="wvd-body-label">What\'s left</div>' + detailList(detail.whatsLeft, '') + '</div>' : '') +
@@ -1105,18 +1115,21 @@
       systemFilters.map((filter) => '<button type="button" data-wvd-filter="' + filter.key + '" class="' + (projectFilter === filter.key ? 'wvd-selected' : '') + '">' + (filter.dot ? '<span class="wvd-filter-dot" style="--wvd-filter-dot-color:' + filter.dot + '"></span>' : '') + filter.label + '</button>').join('') +
       '</div></div>' + healthLegendHtml() + '<div class="wvd-projects">';
     currentProjects = data.projects || [];
-    systemsHtml += currentProjects.map((project, index) => {
+    /* The index stays the log's own, because the pop-up looks the system up by it. */
+    systemsHtml += currentProjects.map((project, index) => ({ project, index })).sort((a, b) => sysUrgency(a.project) - sysUrgency(b.project) || a.index - b.index).map(({ project, index }) => {
       const status = String(project.status || '').toLowerCase();
       const filterGroup = status === 'live' ? 'live' : status === 'blocked' ? 'blocked' : 'active';
       const hidden = projectFilter !== 'all' && projectFilter !== filterGroup;
       const st = sysStatus(project);
+      const health = project.health ? healthMeta(project.health.band) : null;
+      const atRisk = isAtRisk(project);
       const projectDetail = project.detail || {};
       const percent = status !== 'live' ? checklistPercent(projectDetail.whatWasDone, projectDetail.whatsLeft) : null;
       const whatsLeft = Array.isArray(projectDetail.whatsLeft) ? projectDetail.whatsLeft : [];
       const whatWasDone = Array.isArray(projectDetail.whatWasDone) ? projectDetail.whatWasDone : [];
 
       let bodyHtml = '';
-      if (st.atrisk && project.health && project.health.reason) {
+      if (atRisk && project.health.reason) {
         bodyHtml = '<div class="wvd-sys-block"><div class="wvd-sys-block-label">Risk</div><p class="wvd-sys-block-text">' + esc(project.health.reason) + '</p></div>';
       } else if (status !== 'live' && percent !== null) {
         const next = project.blockedOn || whatsLeft[0] || '';
@@ -1129,9 +1142,9 @@
           (latest ? '<div class="wvd-sys-block"><div class="wvd-sys-block-label">Latest</div><p class="wvd-sys-block-text">' + esc(latest) + '</p></div>' : '');
       }
 
-      const cardClass = 'wvd-project wvd-' + status + (st.atrisk ? ' wvd-atrisk' : '') + (hidden ? ' wvd-hidden' : '');
-      return '<article class="' + cardClass + '" data-wvd-project-group="' + filterGroup + '" data-wvd-project-index="' + index + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open details for ' + esc(project.name) + '">' +
-        '<div class="wvd-sys-head"><span class="wvd-sys-icon">' + sysIcon(project.id) + '</span><div class="wvd-sys-headtext"><span class="wvd-sys-pill"><span class="wvd-sys-dot"></span>' + esc(st.label) + '</span><h3 class="wvd-sys-title">' + esc(project.name) + '</h3></div></div>' +
+      const cardClass = 'wvd-project wvd-' + status + (atRisk ? ' wvd-atrisk' : '') + (hidden ? ' wvd-hidden' : '');
+      return '<article class="' + cardClass + '" data-wvd-project-group="' + filterGroup + '" data-wvd-project-index="' + index + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open details for ' + esc(project.name) + '. Status: ' + esc(st.label.toLowerCase()) + (health ? '. Health: ' + health.label.toLowerCase() : '') + '">' +
+        '<div class="wvd-sys-head"><span class="wvd-sys-icon">' + sysIcon(project.id) + '</span><div class="wvd-sys-headtext"><div class="wvd-sys-state"><span class="wvd-sys-pill"><span class="wvd-sys-dot"></span>' + esc(st.label) + '</span>' + (health ? '<span class="wvd-score-badge ' + health.cls + '">' + health.label + '</span>' : '') + '</div><h3 class="wvd-sys-title">' + esc(project.name) + '</h3></div></div>' +
         '<p class="wvd-project-summary">' + esc(project.summary || '') + '</p>' +
         bodyHtml +
         sysWatchers(project) +
