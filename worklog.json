@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-26T22:40:59.799Z",
+  "updated": "2026-12-26T22:49:26.898Z",
   "projects": [
     {
       "id": "night-shift",
@@ -1122,6 +1122,22 @@
   "sessions": [
     {
       "date": "2026-12-26",
+      "title": "The work log's gap check now reads Tasha's project notes too, so finished work cannot stay off this log just because the AI chat behind it is gone",
+      "shipped": [
+        "Added project notes to the check that looks for work with no log entry. Before, it read only the AI chats still saved on Tasha's computer, so it could not list the 12/22 check (973 open leads with nobody working them) or the 12/23 check (13 people missing from Sean's call sheet). Both joined this log on 12/26.",
+        "Ran it against the log as it stood before those two entries were added, and it listed both. Against the current log, it reads both as logged.",
+        "Tested how well it notices a missing entry: with one note's entry taken out at a time, it noticed 57 of 70. A simpler version noticed 44 of 71, because work on the same project shares many words."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "It still missed 13 of the 70, where a similar entry from the same days looked like a match. Reading the log's titles for those days is still part of each update."
+      ],
+      "notes": [
+        "All 166 tests pass, and the results for AI chats did not change (95 of 95 the same). Nothing in GHL, Urable, or any customer record was touched."
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Checked all 28 cloud functions that use the main GHL key before the old key ends: every one already reads the new key",
       "shipped": [
         "Traced every cloud function that uses the main GHL key, read-only. All 28 read the newest version, which is the new key, so none of them should stop when the old one ends.",
@@ -1499,11 +1515,11 @@
       },
       {
         "weekOf": "2026-12-21",
-        "sessions": 6,
-        "shipped": 26,
+        "sessions": 7,
+        "shipped": 29,
         "fixed": 9,
-        "inProgress": 12,
-        "outcomes": 47
+        "inProgress": 13,
+        "outcomes": 51
       }
     ]
   },
