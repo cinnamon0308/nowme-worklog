@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-26T22:49:26.898Z",
+  "updated": "2026-12-26T22:54:34.302Z",
   "projects": [
     {
       "id": "night-shift",
@@ -1259,6 +1259,23 @@
     },
     {
       "date": "2026-12-19",
+      "title": "Found why unpaid quote-page picks landed in Booked: the GHL Booked workflow had no payment check, and it ran its move to Booked 80 times in 60 days",
+      "shipped": [
+        "Read the live GHL workflow behind it, after Noah ruled on 12/17 that unpaid picks should not be in Booked. No step checked for a payment, so an unpaid pick moved the same way as a paid one, and a Booked card could not be trusted to mean money in.",
+        "Counted its work from 10/20 to 12/19: it ran the move to Booked 80 times, for 69 people.",
+        "Listed every workflow and robot that reads the tags it adds, so a fix does not break the nurture stop or the reply cards by accident."
+      ],
+      "fixed": [
+        "Corrected on 12/26: Tasha's 12/19 note said 9 picks reached Booked by an unknown second path. 7 of the 9 moved at 5:35 AM, the minute Noah's daily paid-deposit job runs, and that job moves only cards with a paid deposit. The cause of the other 2 is not known. A missing payment tag in GHL does not prove that someone has not paid."
+      ],
+      "inProgress": [],
+      "notes": [
+        "Noah's own fix went live on 12/23: picking a package no longer moves a card to Booked, and only a paid deposit does.",
+        "Read-only: nothing changed in GHL or Zapier. The Zapier side was not read, because its sign-in code goes to Noah's email."
+      ]
+    },
+    {
+      "date": "2026-12-19",
       "title": "Checked 15 more GHL tags one by one and removed 10 leftover 2025 labels from 418 contacts, including a \"booking confirmed\" tag that made new-lead alerts show bookings that did not exist",
       "shipped": [
         "Reviewed the 15 tags left as \"check first\" in yesterday's audit: who carries each one, their cards and won jobs, and where the notes mention it.",
@@ -1507,11 +1524,11 @@
       },
       {
         "weekOf": "2026-12-14",
-        "sessions": 3,
-        "shipped": 11,
-        "fixed": 5,
+        "sessions": 4,
+        "shipped": 14,
+        "fixed": 6,
         "inProgress": 6,
-        "outcomes": 22
+        "outcomes": 26
       },
       {
         "weekOf": "2026-12-21",
