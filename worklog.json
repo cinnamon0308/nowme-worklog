@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-26T22:39:17.312Z",
+  "updated": "2026-12-26T22:40:59.799Z",
   "projects": [
     {
       "id": "night-shift",
@@ -1122,6 +1122,22 @@
   "sessions": [
     {
       "date": "2026-12-26",
+      "title": "Checked all 28 cloud functions that use the main GHL key before the old key ends: every one already reads the new key",
+      "shipped": [
+        "Traced every cloud function that uses the main GHL key, read-only. All 28 read the newest version, which is the new key, so none of them should stop when the old one ends.",
+        "Searched Tasha's project folders, home settings files, and saved passwords for a pasted copy of the old main key, and found none.",
+        "Matched the 3 other GHL keys under Tasha's name to what uses each one, and confirmed all 3 names by their dates in GHL. Noah's review can now start from a finished list."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "Claude's recommendation, for Noah's review: replace 1 of the 3 keys, because scripts still use it, and delete the other 2."
+      ],
+      "notes": [
+        "No key was changed, replaced, or deleted. Not checked: Zapier, Noah's Mac, and old notes and chats."
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The price estimate on new Rockclear cards now matches Noah's current Rocklear prices: the vehicle lookup was $90 to $380 too high on every car it priced since 9/08",
       "shipped": [
         "Put the new vehicle lookup live at 2:37 PM PT on Tasha's go. A Toyota Camry now shows $1,345 (was $1,435), and Tesla's 3 and Y show Noah's lower prices of $1,095 and $1,195 (were $1,435 and $1,575). Sean sees this estimate on the card, so it now agrees with Noah's one-layer price.",
@@ -1141,6 +1157,66 @@
       ],
       "notes": [
         "The customer's real quote comes from Noah's own system and did not change. Nothing was changed in GHL, and no customer got a message. Exotic and Classic cars still go to a person."
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Tasha's AI assistant now opens Noah's newest files for Dragon Auto work: in tests, texts that we send first followed 55 of 55 rules, up from 27 of 44",
+      "shipped": [
+        "Rebuilt the assistant's written instructions (skills) for 5 jobs: customer replies, posts, Sean's call list, the hand-built call list, and the pipeline audit. They worked from old copies and missed Noah's newest rules.",
+        "Tested old against new on the same tasks before the switch. Questions about Sean's list went from 7 of 15 right to 20 of 20, and other AI sessions that did not know which text was new picked it 39 of 40 times.",
+        "The pipeline audit now reads paying customers live from Urable. The saved customer file it needed before was gone.",
+        "Reply drafts now check the team's notes for closed days. Before, 2 of 6 quick drafts gave normal Saturday hours during the 12/25 to 1/1 closure. After the change, 12 of 12 were right."
+      ],
+      "fixed": [
+        "Corrected old facts in the assistant's main Dragon Auto file. It still said 30% off with prices from $1,295 to $2,275, while the live page starts at $1,195. The file now says where to read prices and counts, and fact questions went from 33 of 40 right to 40 of 40."
+      ],
+      "inProgress": [],
+      "notes": [
+        "Answers to customer questions were already right and stayed at 14 of 14.",
+        "The tests made drafts only. No customer got a message, and sending was not tested."
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Found why 13 people waiting for an answer were missing from Sean's call sheet: 2 are real sales leads the program never read, and 1 of them now has a callback task",
+      "shipped": [
+        "Compared the 53 people from the 12/22 list with Sean's sheet of 12/23. 3 were on it, 21 have no phone number, 15 are past clients, 1 already had an answer, and 13 had no clear reason to be missing.",
+        "Found the reason for 12 of the 13: 4 are held for Noah because they asked for PeelClear or matte, 5 were marked as not a sales call, and 3 were never read that morning.",
+        "Found why those 3 were never read. The program reads about 170 of about 1,028 open cards each morning, and it counts our own automatic text as an answer, so a person who still waits goes to the back of the line.",
+        "Made a GHL callback task for 1 lead who called on 12/13, asked by text if we were available that day, and got only automatic texts back. The task was read back and is correct."
+      ],
+      "fixed": [],
+      "inProgress": [
+        "Needs a person: Sean, 1 callback. On 12/26 the task from 12/23 was still open with no call on record. Noah paused the call list on 12/25 until Sean is back in January.",
+        "Needs a person: Jenn, 1 quote. We promised it on 11/27, and it was still a draft in Urable on 12/23.",
+        "The fix is in Noah's own note from 11/30: compare the customer's newest words with our newest reply from a person. On 12/23 it did not look live in the call sheet program.",
+        "Noah's call: who takes the people marked as not a sales call. The rule takes them off Sean's sheet and gives them to nobody."
+      ],
+      "notes": [
+        "One GHL write: the callback task. No text or email went out."
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Found why 973 open leads have nobody working them: quiet leads have had no way out since late October, and 53 people who asked us something had no answer",
+      "shipped": [
+        "Checked the 12/21 count from the daily pipeline check (C17). It is real: a rebuild from the lead database gave 975 of 1,070 open leads, up from 138 of 304 on 8/07.",
+        "Sorted the 975 by reason: 464 got every robot follow-up and never answered, 231 heard from us last with nothing planned next, 116 wrote last, 89 wait for a hand-made quote with no reminder, and 75 are in smaller groups.",
+        "Found the causes. The automatic move to Lost Ghost has been off since 8/03, nobody moved quiet leads by hand in November or December, and the follow-up robot checked 400 leads per run while one early stage alone held 544.",
+        "Read the chats and made a private list of the 53 people who asked for something and had no answer, with a next step for each one. 35 of them wrote in the last 30 days.",
+        "Put 3 decisions with customer money on the Waiting on Noah list: what to tell people who ask for matte or PeelClear, the Rocklear price on repaired panels, and a $1,500 PeelClear deposit."
+      ],
+      "fixed": [
+        "Corrected the first count of people without an answer from 39 to 53. A word filter had picked 18 who needed nothing and missed 32 who do wait."
+      ],
+      "inProgress": [
+        "Needs a person: Jenn or Sean, 23 people to answer first and 6 replies that Jenn approved but that never went out. Another 14 need Noah. These counts are from 12/22, and some have had an answer since.",
+        "Noah has since set the repaired-panel price (12/23 and 12/24). The matte and PeelClear answer and part of the deposit question were still open on 12/26.",
+        "Noah's call: where quiet leads go once the robot has finished its follow-ups."
+      ],
+      "notes": [
+        "Read-only: nothing changed in GHL, and no customer got a message."
       ]
     },
     {
@@ -1423,11 +1499,11 @@
       },
       {
         "weekOf": "2026-12-21",
-        "sessions": 2,
-        "shipped": 10,
-        "fixed": 7,
-        "inProgress": 4,
-        "outcomes": 21
+        "sessions": 6,
+        "shipped": 26,
+        "fixed": 9,
+        "inProgress": 12,
+        "outcomes": 47
       }
     ]
   },
